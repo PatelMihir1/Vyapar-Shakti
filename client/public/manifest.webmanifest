@@ -1,0 +1,20 @@
+{
+  "name": "Vyapar Shakti — व्यापार शक्ति",
+  "short_name": "Vyapar Shakti",
+  "description": "Rural Indian business advisor, local market guide, and loan calculator in Hindi, Gujarati and English.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9EF",
+  "theme_color": "#176B45",
+  "lang": "hi",
+  "categories": ["business", "finance", "education"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

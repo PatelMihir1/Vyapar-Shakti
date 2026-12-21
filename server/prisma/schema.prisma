@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String         @id @default(cuid())
+  name              String
+  email             String         @unique
+  phone             String?
+  passwordHash      String
+  preferredLanguage String         @default("hi")
+  voiceEnabled      Boolean        @default(true)
+  villageOrTown     String?
+  district          String?
+  state             String?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  businessPlans     BusinessPlan[]
+  reports           Report[]
+  chatMessages      ChatMessage[]
+}
+
+model BusinessCategory {
+  id                String   @id
+  slug              String   @unique
+  nameHi            String
+  nameGu            String
+  nameEn            String
+  descHi            String
+  descGu            String
+  descEn            String
+  minInvestment     Int
+  maxInvestment     Int
+  typicalMarginPct  Float
+  imagePath         String
+  iconName          String
+  sampleBusinesses  Json
+  sourceType        String   @default("CURATED_REFERENCE")
+  sourceLabel       String
+  sourceDate        String
+  createdAt         DateTime @default(now())
+}
+
+model LoanScheme {
+  id                     String   @id
+  code                   String   @unique
+  nameHi                 String
+  nameGu                 String
+  nameEn                 String
+  minProjectCost         Int
+  maxProjectCost         Int
+  fundingPercentage      Float
+  maxLoanAmount          Int
+  annualInterestRate     Float
+  tenureYears            Int
+  moratoriumMonths       Int
+  repaymentFrequency     String   @default("QUARTERLY")
+  moratoriumNoteHi       String
+  moratoriumNoteGu       String
+  moratoriumNoteEn       String
+  eligibilityPoints      Json
+  sourceType             String   @default("VERIFIED_SCHEME_RULES")
+  sourceLabel            String
+  sourceDate             String
+  isActive               Boolean  @default(true)
+}
+
+model BusinessPlan {
+  id                String   @id @default(cuid())
+  userId            String?
+  title             String
+  status            String   @default("IN_PROGRESS") // IN_PROGRESS | COMPLETED
+  currentStep       Int      @default(1)
+  language          String   @default("hi")
+  locationName      String?
+  district          String?
+  state             String?
+  latitude          Float?
+  longitude         Float?
+  availableMargin   Float?
+  businessType      String?
+  selectedBusiness  String?
+  hasSpace          Boolean?
+  experienceLevel   String?
+  onboardingData    Json?
+  marketAnalysis    Json?
+  feasibilityData   Json?
+  loanCalculation   Json?
+  repaymentPlan     Json?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user              User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  reports           Report[]
+}
+
+model Report {
+  id            String        @id @default(cuid())
+  userId        String?
+  planId        String?
+  title         String
+  language      String        @default("hi")
+  isDemo        Boolean       @default(false)
+  reportData    Json
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  plan          BusinessPlan? @relation(fields: [planId], references: [id], onDelete: SetNull)
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  userId    String?
+  sessionId String
+  role      String   // user | assistant
+  content   String
+  language  String   @default("hi")
+  source    String?  // gemini | local_advisory
+  createdAt DateTime @default(now())
+
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}

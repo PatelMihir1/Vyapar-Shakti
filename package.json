@@ -1,0 +1,22 @@
+{
+  "name": "vyapar-shakti",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Vyapar Shakti (व्यापार शक्ति) - Multilingual AI-Powered Rural Business Advisory & Financial Structuring Platform",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -k -n SERVER,CLIENT -c green,yellow \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "start": "npm run build && npm run start:server",
+    "start:server": "npm run start --prefix server",
+    "test": "npm test --prefix server",
+    "db:generate": "npm run db:generate --prefix server",
+    "db:migrate": "npm run db:migrate --prefix server",
+    "db:seed": "npm run db:seed --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
